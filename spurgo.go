@@ -19,6 +19,8 @@ import (
 var Version = "development"
 
 var serv = flag.String("server", "irc.quakenet.org", "hostname of the irc server to connect to")
+
+// FIXME: split server to see if it already defines a port
 var port = flag.Int("port", 6667, "server port")
 var nick = flag.String("nick", "spurgo", "nickname for the bot")
 var chans = flag.String("chans", "#spurgo", "channels to join")
@@ -137,7 +139,7 @@ func main() {
 	}))
 
 	if err != nil {
-		log.Printf("Permanent failure after retries: %v – exiting", err)
+		log.Printf("Permanent failure after retries: %v - exiting", err)
 		return
 	}
 
